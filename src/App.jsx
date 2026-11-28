@@ -4,6 +4,9 @@ import { CartProvider } from './context/CartContext'
 import Navbar from './components/Navbar'
 import Footer from './components/Footer'
 import CartPanel from './components/CartPanel'
+import ToastNotification from './components/ToastNotification'
+import { useCart } from './context/CartContext'
+import { ShoppingCart } from 'lucide-react'
 
 // Lazy-load pages for fast initial load
 const HomePage     = lazy(() => import('./pages/HomePage'))
@@ -25,6 +28,7 @@ function PageLoader() {
 function Layout() {
   const [cartOpen, setCartOpen] = useState(false)
   const location = useLocation()
+  const { itemCount, toastVisible, toastMessage } = useCart()
 
   // Scroll to top on route change
   React.useEffect(() => {
@@ -35,6 +39,56 @@ function Layout() {
     <>
       <Navbar onCartOpen={() => setCartOpen(true)} />
       <CartPanel isOpen={cartOpen} onClose={() => setCartOpen(false)} />
+
+      {/* Toast notification — shown after Add to Cart */}
+      <ToastNotification message={toastMessage} visible={toastVisible} />
+
+      {/* View Cart FAB — fixed bottom-left */}
+      <button
+        onClick={() => setCartOpen(true)}
+        aria-label={`View cart — ${itemCount} item${itemCount !== 1 ? 's' : ''}`}
+        style={{
+          position: 'fixed',
+          bottom: '1.5rem',
+          left: '1.25rem',
+          zIndex: 9998,
+          display: 'flex',
+          alignItems: 'center',
+          gap: '0.5rem',
+          background: '#3D1A07',
+          color: '#FDF6EC',
+          border: '2px solid #F97316',
+          padding: '0.6rem 1.1rem',
+          borderRadius: '999px',
+          boxShadow: '0 6px 24px rgba(61,26,7,0.32)',
+          fontFamily: 'Nunito, system-ui, sans-serif',
+          fontWeight: 800,
+          fontSize: '0.875rem',
+          cursor: 'pointer',
+          transition: 'transform 0.2s ease, box-shadow 0.2s ease',
+          whiteSpace: 'nowrap',
+        }}
+        onMouseEnter={e => { e.currentTarget.style.transform = 'scale(1.06)'; e.currentTarget.style.boxShadow = '0 10px 32px rgba(61,26,7,0.4)' }}
+        onMouseLeave={e => { e.currentTarget.style.transform = 'scale(1)';    e.currentTarget.style.boxShadow = '0 6px 24px rgba(61,26,7,0.32)' }}
+      >
+        <ShoppingCart size={18} style={{ color: '#F97316' }} />
+        View Cart
+        {itemCount > 0 && (
+          <span style={{
+            background: '#F97316',
+            color: '#fff',
+            borderRadius: '999px',
+            fontSize: '0.7rem',
+            fontWeight: 900,
+            padding: '0.1rem 0.45rem',
+            lineHeight: 1.4,
+            minWidth: '1.2rem',
+            textAlign: 'center',
+          }}>
+            {itemCount > 99 ? '99+' : itemCount}
+          </span>
+        )}
+      </button>
 
       <Suspense fallback={<PageLoader />}>
         <Routes>

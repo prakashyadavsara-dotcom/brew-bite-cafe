@@ -3,7 +3,7 @@ import { ShoppingCart, Star, Leaf, Beef, Plus, Check } from 'lucide-react'
 import { useCart } from '../context/CartContext'
 
 export default function MenuCard({ item }) {
-  const { state, dispatch } = useCart()
+  const { state, dispatch, showToast } = useCart()
   const [added, setAdded] = useState(false)
 
   const cartItem = state.items.find(i => i.id === item.id)
@@ -12,6 +12,7 @@ export default function MenuCard({ item }) {
   const handleAdd = () => {
     dispatch({ type: 'ADD_ITEM', item })
     setAdded(true)
+    showToast('Added to Cart!')
     setTimeout(() => setAdded(false), 1200)
   }
 

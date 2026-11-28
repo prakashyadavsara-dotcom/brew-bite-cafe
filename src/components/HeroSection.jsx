@@ -35,9 +35,9 @@ export default function HeroSection() {
             {/* Main heading */}
             <h1 className="text-5xl sm:text-6xl lg:text-7xl font-heading font-black text-cream leading-[1.05] mb-6 animate-fade-up">
               BIG{' '}
-              <span className="relative">
+              <span className="relative inline-block">
                 <span className="text-gradient">FLAVOUR</span>
-                <svg className="absolute -bottom-1 left-0 w-full" height="6" viewBox="0 0 200 6" preserveAspectRatio="none">
+                <svg className="absolute -bottom-1 left-0 w-full pointer-events-none" height="6" viewBox="0 0 200 6" preserveAspectRatio="none" aria-hidden="true">
                   <path d="M0 5 Q50 0 100 5 Q150 10 200 5" stroke="#F97316" strokeWidth="3" fill="none" strokeLinecap="round"/>
                 </svg>
               </span>
@@ -67,16 +67,16 @@ export default function HeroSection() {
               </button>
             </div>
 
-            {/* Stats */}
-            <div className="flex flex-wrap gap-8 mt-10 animate-fade-up animate-delay-300">
+            {/* Quality highlights — no fictional statistics */}
+            <div className="flex flex-wrap gap-6 mt-10 animate-fade-up animate-delay-300">
               {[
-                { value: '50K+', label: 'Happy Customers' },
-                { value: '4.9★', label: 'App Rating' },
-                { value: '30 min', label: 'Avg. Delivery' },
-              ].map(stat => (
-                <div key={stat.label}>
-                  <div className="text-2xl font-heading font-black text-brand-orange">{stat.value}</div>
-                  <div className="text-cream/60 text-sm font-body">{stat.label}</div>
+                { icon: '🌿', label: 'Freshly Prepared' },
+                { icon: '✦',  label: 'Quality Ingredients' },
+                { icon: '☕', label: 'Made with Care' },
+              ].map(h => (
+                <div key={h.label} className="flex items-center gap-2">
+                  <span className="text-brand-orange text-lg leading-none">{h.icon}</span>
+                  <span className="text-cream/80 text-sm font-body font-medium">{h.label}</span>
                 </div>
               ))}
             </div>
@@ -89,7 +89,7 @@ export default function HeroSection() {
 
             {/* Main food image */}
             <div className="relative z-10 max-w-sm lg:max-w-md w-full">
-              <div className="relative rounded-3xl overflow-hidden shadow-2xl ring-4 ring-brand-orange/30">
+              <div className="relative rounded-3xl overflow-hidden shadow-2xl ring-2 ring-brand-orange/20">
                 <img
                   src="https://images.unsplash.com/photo-1568901346375-23c9450c58cd?w=800&q=85"
                   alt="Premium burger with fries and iced coffee"
@@ -110,7 +110,7 @@ export default function HeroSection() {
                 <div className="flex items-center gap-1.5">
                   <span className="text-yellow-400 text-sm">★★★★★</span>
                 </div>
-                <div className="text-cream text-xs font-body mt-0.5">50K+ Reviews</div>
+                <div className="text-cream text-xs font-body mt-0.5">Loved by Guests</div>
               </div>
 
               {/* Badge */}

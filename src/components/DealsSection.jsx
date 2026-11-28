@@ -6,13 +6,18 @@ import { menuItems } from '../data/menuData'
 import { ShoppingBag, Tag } from 'lucide-react'
 
 export default function DealsSection() {
-  const { dispatch } = useCart()
+  const { dispatch, showToast } = useCart()
 
   const addDeal = (deal) => {
+    let added = false
     deal.items.forEach(itemId => {
       const item = menuItems.find(i => i.id === itemId)
-      if (item) dispatch({ type: 'ADD_ITEM', item })
+      if (item) {
+        dispatch({ type: 'ADD_ITEM', item })
+        added = true
+      }
     })
+    if (added) showToast(`${deal.title} added to cart!`)
   }
 
   return (

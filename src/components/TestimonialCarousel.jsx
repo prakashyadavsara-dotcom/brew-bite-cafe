@@ -23,11 +23,14 @@ export default function TestimonialCarousel() {
         {/* Header */}
         <div className="text-center mb-12">
           <span className="inline-block bg-yellow-100 text-yellow-700 font-heading font-bold text-sm px-3 py-1.5 rounded-full mb-3">
-            ⭐ Customer Reviews
+            ⭐ Sample Reviews
           </span>
           <h2 className="text-4xl font-heading font-black text-brand-brown">
             What Our Guests Say
           </h2>
+          <p className="text-coffee-600 font-body text-sm mt-2 max-w-sm mx-auto leading-relaxed">
+            Illustrative customer feedback — not verified testimonials.
+          </p>
         </div>
 
         {/* Carousel */}

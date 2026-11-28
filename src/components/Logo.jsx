@@ -34,10 +34,10 @@ export default function Logo({ size = 'md' }) {
         </svg>
       </div>
       <div>
-        <div className={`font-heading font-black leading-tight text-brand-brown ${s.text}`}>
+        <div className={`font-heading font-black leading-tight text-cream ${s.text}`}>
           Brew <span className="text-brand-orange">&amp;</span> Bite
         </div>
-        <div className="text-[9px] font-body text-coffee-700 tracking-widest uppercase leading-none">
+        <div className="text-[9px] font-body text-cream/60 tracking-widest uppercase leading-none">
           Café
         </div>
       </div>
